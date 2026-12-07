@@ -1,0 +1,134 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ profile.name }} | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}?v=3" />
+</head>
+
+<body>
+  <div class="ambient-mesh" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <button id="themeToggle" class="theme-btn" type="button" aria-label="تبديل المظهر">
+    <span id="themeIcon">☀️</span>
+  </button>
+
+  <main class="stage">
+    <!-- 1. الصورة أولاً -->
+    <section class="step-block seq-step" data-step="1">
+      <div class="avatar-stage" id="avatarStage">
+        <div class="orbit orbit-outer"></div>
+        <div class="orbit orbit-inner"></div>
+        <div class="avatar-card">
+          <img src="{% static profile.avatar_static_path %}?v=4" alt="صورة {{ profile.name }}" class="hero-avatar" />
+          <div class="avatar-shine"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. الاسم والبيانات التعريفية -->
+    <section class="step-block seq-step" data-step="2">
+      <span class="status-pill">متاح للعمل • {{ profile.location }}</span>
+      <h1 class="hero-title">{{ profile.name }}</h1>
+      <p class="hero-role">
+        <span>{{ profile.role }}</span>
+        <span class="divider">•</span>
+        <span dir="ltr" class="mono-text">{{ profile.tagline }}</span>
+      </p>
+      <p class="hero-bio">{{ profile.bio }}</p>
+    </section>
+
+    <!-- 3. الإمكانيات والمهارات -->
+    <section class="step-block seq-step" data-step="3">
+      <div class="block-head">
+        <span class="kicker" dir="ltr">01 / SKILLS</span>
+        <h2>الإمكانيات والمهارات</h2>
+      </div>
+      <div class="skills-grid">
+        {% for group in skill_groups %}
+        <article class="card">
+          <h3 class="card-title" dir="ltr">{{ group.category }}</h3>
+          <div class="tags">
+            {% for item in group.items %}
+            <span class="tag" dir="ltr">{{ item }}</span>
+            {% endfor %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- 4. الحاجات اللي درستها وعملتها -->
+    <section class="step-block seq-step" data-step="4">
+      <div class="block-head">
+        <span class="kicker" dir="ltr">02 / WORK</span>
+        <h2>المشاريع والخبرات</h2>
+      </div>
+      <div class="projects-list">
+        {% for project in projects %}
+        <article class="project-row">
+          <div class="project-num" dir="ltr">0{{ forloop.counter }}</div>
+          <div class="project-main">
+            <h3 class="project-title" dir="ltr">{{ project.title }}</h3>
+            <p class="project-desc">{{ project.description }}</p>
+            <div class="tags">
+              {% for tag in project.tags %}
+              <span class="tag" dir="ltr">{{ tag }}</span>
+              {% endfor %}
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- 5. التواصل -->
+    <section id="contact" class="step-block seq-step" data-step="5">
+      <div class="block-head">
+        <span class="kicker" dir="ltr">03 / CONTACT</span>
+        <h2>تواصل معي</h2>
+      </div>
+
+      <div class="social-row" aria-label="حسابات التواصل">
+        <a href="https://www.linkedin.com/in/mustafa-nour-ba9072369" target="_blank" rel="noopener noreferrer" class="social-pill">
+          <span>LinkedIn</span>
+          <span dir="ltr">↗</span>
+        </a>
+        <a href="https://www.facebook.com/mostafa.nowr?locale=ar_AR" target="_blank" rel="noopener noreferrer" class="social-pill">
+          <span>Facebook</span>
+          <span dir="ltr">↗</span>
+        </a>
+        <a href="https://www.instagram.com/mustafa_nowr" target="_blank" rel="noopener noreferrer" class="social-pill">
+          <span>Instagram</span>
+          <span dir="ltr">↗</span>
+        </a>
+        <button id="copyEmailBtn" class="social-pill" type="button" data-email="{{ profile.email }}">
+          <span>نسخ الإيميل</span>
+        </button>
+      </div>
+
+      <form id="contactForm" class="contact-form" data-url="{% url 'portfolio:send_message' %}" novalidate>
+        {% csrf_token %}
+        <div class="form-row">
+          <input id="name" name="name" type="text" placeholder="الاسم" required />
+          <input id="email" name="email" type="email" placeholder="الإيميل (name@example.com)" dir="ltr" required />
+        </div>
+        <input id="subject" name="subject" type="text" placeholder="الموضوع (اختياري)" />
+        <textarea id="message" name="message" rows="3" placeholder="اكتب رسالتك هنا..." required></textarea>
+        <button id="submitBtn" type="submit" class="btn-primary">إرسال الرسالة ←</button>
+        <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="{% static 'portfolio/js/main.js' %}?v=3"></script>
+</body>
+
+</html>
